@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8e252b"><meta name="description" content="Новогодняя открытка от Liberté Digital. Открой окно и получи пожелание на 2027 год."><title>С Новым 2027 годом!</title><style>@font-face{font-family:Letter;src:url('handwriting.ttf') format('truetype');font-style:italic;font-display:swap}
+:root{--red:#8e252b;--red-stripe:#b6373a;--ivory:#f6eddb;--cream:#f4eee5;--ink:#392823}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:var(--red);color:var(--ivory);font-family:Georgia,'Times New Roman',serif;min-height:100svh;display:flex;align-items:center;justify-content:center}
+main{width:100%;max-width:1640px;padding:clamp(10px,2.4vw,36px) clamp(10px,3vw,48px) max(16px,env(safe-area-inset-bottom))}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+.postcard{width:min(100%,calc(79svh * 16 / 9),1536px);margin:auto;padding:clamp(5px,.9vw,13px);background:repeating-linear-gradient(135deg,var(--red-stripe) 0 11px,var(--ivory) 11px 22px);box-shadow:0 12px 34px #36090d55;position:relative;}
+.paper-edge{padding:clamp(3px,.45vw,7px);background:var(--ivory)}
+.scene{position:relative;isolation:isolate;aspect-ratio:16/9;width:100%;container-type:inline-size}
+.artwork{position:absolute;inset:0;overflow:hidden;background:var(--cream)}
+.media{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.original{z-index:0}.motion{z-index:1;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.scene.closed .closed-frame,.scene.playing #window-video{opacity:1}
+.target{position:absolute;z-index:5;border:0;border-radius:3px;background:transparent;cursor:pointer;touch-action:manipulation}
+.target:hover{box-shadow:inset 0 0 35px #ffdf8f29}.target:focus-visible{outline:2px solid #edc56a;outline-offset:-2px}.target:disabled{cursor:default}
+.window-target{left:25%;top:24%;width:51%;height:65%}
+.wish-target{right:1.2%;bottom:3.3%;width:26.5%;height:41%;z-index:6}
+[hidden]{display:none!important}
+.write-area{position:absolute;display:grid;place-items:center;text-align:center;color:#38291f;padding:1%;font-family:Letter,Georgia,serif;font-style:italic;font-weight:600;line-height:1.04;isolation:isolate;}
+.write-area::before{content:"";position:absolute;inset:0;z-index:-1;background:#f0e3d1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.34' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.11' filter='url(%23n)'/%3E%3C/svg%3E");mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect;}
+.desktop-wish{z-index:3;left:74.9%;top:70%;width:22.4%;height:18.6%;font-size:2.05cqw;}
+.write-area p{margin:0;max-width:100%}.write-area[data-original="true"]{background:transparent;color:transparent}.write-area[data-original="true"] p,.write-area[data-original="true"]::before{opacity:0}
+.write-area.reveal:not([data-original="true"]) p{animation:appear .55s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+.caption{text-align:center;color:#fff4df;font-size:clamp(13px,1.3vw,17px);margin:clamp(14px,2vw,24px) auto 0;line-height:1.5;max-width:54ch}
+.brand{font:11px/1.5 Arial,sans-serif;letter-spacing:.18em;color:#f6ddcc99;text-align:center;margin:15px 0 0}
+@media(max-width:800px){main{padding:12px 9px max(16px,env(safe-area-inset-bottom))}.postcard{width:100%;padding:5px;background:repeating-linear-gradient(135deg,var(--red-stripe) 0 7px,var(--ivory) 7px 14px)}.paper-edge{padding:3px}.caption{font-size:14px;padding:0 8px;max-width:37ch}.brand{margin-top:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body><main><h1 class="sr-only">С Новым 2027 годом!</h1>
+<div class="postcard"><div class="paper-edge"><section class="scene closed" id="scene" aria-label="Новогодняя открытка">
+<div class="artwork"><img class="media original" src="original.jpg" alt="Ёлка с огоньками, подарки, подвесные игрушки, деревянное окно и Дед Мороз на верёвке."><img class="media motion closed-frame" src="closed.jpg" alt=""><video id="window-video" class="media motion" src="window.mp4" poster="closed.jpg" preload="auto" playsinline muted aria-hidden="true" disablepictureinpicture></video></div>
+<div class="write-area desktop-wish" id="desktop-note" data-original="false"><p id="desktop-wish">Твоё пожелание<br>ждёт тебя…</p></div>
+<button type="button" class="target window-target" id="window-target" aria-label="Открыть новогоднее окно"></button>
+<button type="button" class="target wish-target" id="wish-target" aria-label="Следующее пожелание" hidden></button>
+</section></div></div>
+<p class="caption" id="caption">Нажми на окно, чтобы открыть его.</p><div class="sr-only" role="status" aria-live="polite" id="live"></div><p class="brand">liberté digital · 2027</p>
+</main><script>
+const wishes=[
+'Пусть сбудется то, о чём ты давно мечтаешь.',
+'Пусть в новом году хватит смелости на то, о чём давно мечтаешь.',
+'Пусть твои идеи находят своих людей.',
+'Пусть рядом будут те, с кем можно быть собой.',
+'Пусть будет больше времени на то, что любишь.',
+'Пусть сбудется мечта, которую ты пока хранишь в секрете.',
+'Пусть работа вдохновляет, а отдых не приходится заслуживать.',
+'Пусть удача приходит в самый неожиданный момент.',
+'Пусть новые начинания превращаются в любимые дела.',
+'Пусть дома всегда будет тепло, а на душе спокойно.'
+];
+const $=id=>document.getElementById(id),video=$('window-video'),scene=$('scene'),target=$('window-target'),wishTarget=$('wish-target'),caption=$('caption'),live=$('live'),note=$('desktop-note'),wish=$('desktop-wish');
+let state='closed',current=0,token=0,watchdog=0;
+function show(text,original=false,announce=true){wish.textContent=text;note.dataset.original=String(original);note.classList.remove('reveal');void note.offsetWidth;note.classList.add('reveal');if(announce)live.textContent=text}
+function finish(){clearTimeout(watchdog);if(state!=='playing')return;state='open';scene.className='scene finished';video.pause();target.disabled=false;target.setAttribute('aria-label','Повторить анимацию окна');wishTarget.hidden=false;caption.textContent='Нажми на записку справа, чтобы получить другое пожелание.';show(wishes[current],current===0);}
+function start(){if(state==='playing')return;const run=++token;state='playing';scene.className='scene closed';target.disabled=true;wishTarget.hidden=true;caption.textContent='Смотри, что ждёт тебя за окном…';show('Твоё пожелание ждёт тебя…',false,false);if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}video.muted=true;video.playsInline=true;try{video.currentTime=0;Promise.resolve(video.play()).then(()=>{if(run!==token||state!=='playing')return;clearTimeout(watchdog);scene.className='scene playing';watchdog=setTimeout(finish,9000)}).catch(()=>{if(run===token)finish()});watchdog=setTimeout(()=>{if(run===token&&state==='playing'&&video.paused)finish()},1800)}catch{finish()}}
+video.addEventListener('ended',finish);video.addEventListener('error',()=>{if(state==='playing')finish()});target.addEventListener('click',start);wishTarget.addEventListener('click',()=>{if(state==='open'){current=(current+1)%wishes.length;show(wishes[current],current===0)}});
+</script></body></html>
